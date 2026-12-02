@@ -76,3 +76,9 @@ Le chat di Ivan sono: Hub, BankIA, MENTAT, IDEAS, PillolAPP.
 ## Pubblicare sull'app: sempre con il sì di Ivan sull'orario (02/12/2026) — FISSA
 - Ci sono di mezzo gli allarmi della mamma. Prima chiedo a Ivan **solo gli orari** delle dosi (mai i nomi delle medicine), poi aspetto il suo sì sull'orario scelto. Non leggo io le medicine dal database.
 - Ordine sempre: database → server → app. Il numero di versione si cambia alla data della pubblicazione.
+
+## Aggiunte di chiusura della jam (02/12/2026) — FISSE
+- **Fino al trasloco su Cloudflare non si inseriscono medicine nuove con più dosi al giorno.** La finestra per segnare in ritardo, impostabile per medicina, arriva col trasloco. Se Ivan ne chiede una, glielo ricordo prima di procedere.
+- **Il trasloco non parte** finché Ivan non lo dice e finché la guida non conferma se l'account Cloudflare è lo stesso di IDEAS.
+- Nessuna attività di PillolAPP nel giro del mattino dell'Hub.
+- Nessun commit o push che pubblichi l'app senza il sì di Ivan sull'orario. Documenti e codice si separano sempre in commit diversi.
