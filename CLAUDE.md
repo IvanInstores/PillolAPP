@@ -65,5 +65,14 @@ Le chat di Ivan sono: Hub, BankIA, MENTAT, IDEAS, PillolAPP.
 
 ## Regole di PillolAPP verso le altre chat (02/12/2026) — FISSE
 - **Nessuno tocca il progetto Supabase della mamma (`mammamed`) né i dati di salute.** Nemmeno le altre chat in sola lettura.
-- **PillolAPP lascerà Supabase** per liberare il posto gratuito a un progetto di MENTAT (decisione di Ivan, 02/12/2026), per esempio spostandosi su Cloudflare come IDEAS. **Non si fa nulla finché Ivan non approva il piano** (vedi `PASSAGGIO.md`, sezione 9). Il trasloco deve tenere attivi gli allarmi della mamma: prove prima, pubblicazione in un momento senza dosi vicine.
+- **PillolAPP lascia Supabase** per liberare il posto gratuito a un progetto di MENTAT e va su Cloudflare (Worker + D1 + Cron Trigger). **Piano APPROVATO da Ivan il 02/12/2026** (vedi `PASSAGGIO.md`, sezione 9), ma **non si parte finché Ivan non lo dice**, dopo le cose dell'Hub. Primo passo: verificare account e limiti con IDEAS. Il trasloco deve tenere attivi gli allarmi della mamma: prove prima, pubblicazione in un momento senza dosi vicine, con il sì di Ivan sull'orario.
 - La riga «il controllo ogni minuto gira? sì/no» andrà nel riepilogo di **MENTAT** (quando ci sarà), **non** in quello dell'Hub. MENTAT deve poterlo sapere **senza vedere dati di salute**: solo ora dell'ultimo controllo ed esito.
+
+## Regola «SALVA TUTTO» (uguale per tutte le chat di Ivan, 02/12/2026) — FISSA
+- Quando Ivan scrive «salva tutto»: aggiorno i file di memoria (`CLAUDE.md`, `PASSAGGIO.md`, `README.md` se serve), li **rileggo** e confermo con una tabella: file, cosa è cambiato, salvato sì/no.
+- Il messaggio per una chat nuova lo scrivo se Ivan lo chiede, oppure da sola quando il contesto è intorno al 40%: lo controllo alla fine di ogni lavoro. Non ho un misuratore preciso: se il lavoro è stato lungo e pieno di lettura di file, lo scrivo per prudenza.
+- «Salvare» vuol dire anche pubblicare sul ramo, ma **mai** con dentro modifiche all'app o al server che non hanno il sì di Ivan: i documenti si salvano a parte, con commit di sola documentazione.
+
+## Pubblicare sull'app: sempre con il sì di Ivan sull'orario (02/12/2026) — FISSA
+- Ci sono di mezzo gli allarmi della mamma. Prima chiedo a Ivan **solo gli orari** delle dosi (mai i nomi delle medicine), poi aspetto il suo sì sull'orario scelto. Non leggo io le medicine dal database.
+- Ordine sempre: database → server → app. Il numero di versione si cambia alla data della pubblicazione.

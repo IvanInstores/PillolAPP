@@ -252,7 +252,46 @@ Dopo una "jam session" tra le chat di Ivan (Hub, BankIA, MENTAT, IDEAS, PillolAP
 | Le attività inutili le elimina solo Ivan, dopo aver sentito tutte | PillolAPP non ha attività pianificate di Claude: oggi nulla da eliminare |
 | Priorità a Hub, MENTAT e BankIA rispetto a IDEAS e PillolAPP | In caso di contrasto senza accordo decidono quelle tre |
 | Nessuno tocca il progetto Supabase della mamma né i dati di salute | Vale per tutte le altre chat |
-| **PillolAPP lascia Supabase** per liberare il posto gratuito a un progetto di MENTAT (per esempio spostandosi su Cloudflare, come IDEAS) | **Piano da preparare e far approvare a Ivan; per ora non si fa nulla.** Finché il trasloco non è deciso, non conviene fare il "giro server" su Supabase: va costruito direttamente sulla piattaforma nuova. L'inizio terapia è pronto in locale (non pubblicato): Ivan decide se pubblicarlo prima su Supabase o insieme al trasloco |
+| **PillolAPP lascia Supabase** per liberare il posto gratuito a un progetto di MENTAT, andando su Cloudflare come IDEAS | **Piano APPROVATO il 02/12/2026**, vedi sotto. Si parte dopo le cose dell'Hub, **quando lo dice Ivan**. Il "giro server" (momenti, finestra di ritardo, HO SBAGLIATO) si costruisce direttamente sulla piattaforma nuova, non su Supabase |
 | La riga «il controllo ogni minuto gira? sì/no» va nel riepilogo di MENTAT (quando ci sarà), non in quello dell'Hub | Va previsto un controllo di stato senza dati di salute: solo ora dell'ultimo controllo ed esito (proposta nel messaggio del 02/12/2026; da progettare con il trasloco) |
 
 Nel cloud di claude.ai non ci sono promemoria di PillolAPP. Proposto (non deciso): un promemoria per quando Ivan avrà sentito il medico, per impostare la finestra di ritardo di ogni medicina (parte del "giro server").
+
+### Piano di trasloco da Supabase a Cloudflare (approvato da Ivan il 02/12/2026, NON ancora iniziato)
+
+**Quando.** Dopo le cose dell'Hub, quando lo dice Ivan. **Primo passo obbligatorio**, prima di scrivere codice: verificare con IDEAS (tramite la guida) se l'account Cloudflare è lo stesso e quali limiti si condividono (numero di controlli pianificati, chiamate al giorno, database D1). La documentazione di Cloudflare non era raggiungibile dalla sessione del 02/12/2026: **tutti i numeri su Cloudflare di questo piano sono supposti**.
+
+| Pezzo | Oggi (verificato) | Dopo (supposto) |
+|---|---|---|
+| Sito dell'app | GitHub Pages | **Resta GitHub Pages**, stesso indirizzo: i telefoni non vanno ricollegati |
+| Server | Funzione `api` su Supabase | Cloudflare Worker |
+| Database | PostgreSQL su Supabase | Cloudflare D1 |
+| Controllo ogni minuto | pg_cron su Supabase | Cron Trigger di Cloudflare ogni minuto (da verificare che il piano gratuito lo permetta) |
+
+**Dati: opzione A (decisa da Ivan).** Si copia solo la configurazione tecnica (chiavi dei link, chiavi degli avvisi, telefoni collegati, impostazioni); **le medicine le reinserisce Ivan** dal pannello nuovo (circa 10-15 minuti). Lo storico delle dosi non si trasferisce: Ivan può scaricarlo da Supabase prima della pausa. Nessun dato di salute passa da Claude. Le chiavi non vanno mai in un file dell'archivio.
+
+**Rischi per gli allarmi della mamma e come si evitano**
+| Rischio | Peso | Rimedio |
+|---|---|---|
+| Le chiavi degli avvisi cambiano e i telefoni smettono di ricevere | Alto | Si copiano identiche; prova con un avviso al telefono di Ivan |
+| La libreria che spedisce gli avvisi non funziona su Cloudflare | Alto, il rischio tecnico più grosso | Si prova per prima, prima di tutto il resto |
+| Tempo di calcolo del piano gratuito superato con più avvisi insieme | Medio (supposto) | Prova con più avvisi; se non basta, avvisi in più giri o piano a pagamento (circa 5 dollari al mese, supposto) |
+| Limiti condivisi con IDEAS | Medio | Da verificare con IDEAS prima di partire |
+| Avvisi doppi o saltati nel minuto del passaggio | Medio | Si spegne Supabase e si accende Cloudflare nello stesso minuto, lontano dalle dosi; gli avvisi si ripetono comunque ogni 10 minuti |
+| Il tasto "L'HO PRESA" nella notifica chiama il vecchio indirizzo finché il telefono non si aggiorna | Basso | Il server Supabase resta acceso, senza controllo, per qualche giorno; se fallisce si apre l'app |
+| Tornare indietro | — | In circa 2 minuti: si riaccende il controllo Supabase e si ripubblica l'indirizzo vecchio |
+
+**Prove prima di pubblicare:** (1) in locale con il simulatore di Cloudflare e dati finti, tutti i casi di oggi (orari, quantità per orario, inizio e fine terapia, ripetizioni, allarme a Ivan, mezzanotte); (2) avviso di prova vero solo al telefono di Ivan; (3) due giorni "a vuoto" in parallelo, in cui il Worker calcola le dosi ma non manda avvisi, confrontando solo quante e a che ora, senza nomi; (4) tavole a Ivan se cambia qualcosa di visibile.
+
+**Quando si pubblica:** in una finestra di almeno 2 ore senza dosi, di pomeriggio, con il sì di Ivan sull'orario (a Ivan si chiedono solo gli orari). Sequenza, circa 20 minuti: ultima copia della configurazione, spegnere il controllo Supabase e accendere quello Cloudflare, pubblicare l'app con l'indirizzo nuovo del server, avvisi di prova a Ivan e alla mamma, controllo del Worker la prima ora e alla prima dose vera. Dopo qualche giorno senza problemi Supabase va in pausa; si cancella solo con l'ok esplicito di Ivan.
+
+**Telefoni:** probabilmente nulla da rifare (stesso sito, stesse chiavi); se un telefono non riceve, aprire l'app una volta e, se serve, ritoccare "Attiva gli avvisi".
+
+**Stato del servizio per MENTAT (da costruire con il trasloco):** a ogni giro il Worker salva solo ora dell'ultimo giro, esito ed errori; un indirizzo `/stato` con una chiave dedicata, valida solo per lo stato, lo restituisce. MENTAT lo legge senza vedere medicine, dosi o conferme. "Sì" se l'ultimo giro è di meno di 5 minuti fa, altrimenti "NO". Il controllo deve partire da fuori, perché se il Worker si ferma non può avvisare nessuno da solo.
+
+**Da portare nel Worker:** inizio e fine terapia, momenti della giornata, finestra di ritardo per medicina, HO SBAGLIATO (progetto del giro server, sezione 6).
+
+**Tempi (supposti):** circa 1,5-2 giorni di lavoro di Claude, 30-45 minuti di Ivan più il reinserimento delle medicine, circa una settimana di calendario compresi i 2 giorni a vuoto.
+
+### Inizio terapia: pubblicazione subito su Supabase (decisa da Ivan il 02/12/2026)
+La modifica è pronta e provata in locale ma **non è su GitHub né su Supabase**. Va pubblicata in un pomeriggio senza dosi vicine. Si chiedono a Ivan **solo gli orari** delle dosi e si aspetta il suo **sì sull'orario scelto**: non si leggono le medicine dal database. Ordine: migrazione `005_start_date.sql` sul database, poi ripubblicazione della funzione `api` (verifica JWT disattivata), poi commit e push dell'app con il numero di versione cambiato alla data della pubblicazione (in `app.js` e `version.json`). Il codice dell'inizio terapia esiste oggi solo nel contenitore di lavoro, non sul ramo: se il contenitore viene riciclato va rifatto. Com'è fatto, in breve: (1) database: colonna `start_date` (data, facoltativa) su `medicines`, vincolo "inizio non dopo la fine", e in `generate_doses` e `today_schedule` una riga in più che esclude i giorni prima dell'inizio (identiche alla migrazione `004` per il resto); (2) server: `saveMed` salva `start_date` solo se l'app lo manda (un'app vecchia non lo cancella) e rifiuta una fine prima dell'inizio; (3) app: campo "Inizio terapia (facoltativo)" sopra la fine, tasto "Da subito", nell'elenco una medicina non ancora iniziata è sbiadita con "INIZIA il …". Provato in locale: migrazioni 001→005 su PostgreSQL 16 con dati finti, server con database finto, pannello con browser automatico. La logica dell'inizio terapia andrà poi portata nel Worker.
