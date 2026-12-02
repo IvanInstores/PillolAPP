@@ -1,0 +1,81 @@
+diff --git a/PASSAGGIO.md b/PASSAGGIO.md
+index 1c82177..af8d7b3 100644
+--- a/PASSAGGIO.md
++++ b/PASSAGGIO.md
+@@ -54,6 +54,7 @@ Requisiti fissati da Ivan: linguaggio semplicissimo, tutto in italiano, testi e
+ | `supabase/migrations/002_cron.sql` | Controllo automatico ogni minuto |
+ | `supabase/migrations/003_end_date.sql` | Fine terapia |
+ | `supabase/migrations/004_time_doses.sql` | Quantità diversa per ogni orario |
++| `supabase/migrations/005_start_date.sql` | Inizio terapia (e vincolo: l'inizio non può essere dopo la fine) |
+ | `README.md` | Riassunto breve |
+ | `CLAUDE.md` | Regole permanenti del progetto per chi ci lavora con Claude |
+ | `PASSAGGIO.md` | Questo documento: va letto a inizio sessione e aggiornato a ogni novità |
+@@ -123,7 +124,7 @@ Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il
+ | Database | Nuovo file in `supabase/migrations/` da eseguire su Supabase (SQL Editor) |
+ 
+ ### Rifare tutto da zero su un altro progetto Supabase
+-1. Esegui nell'ordine `001_init.sql`, `003_end_date.sql`, `004_time_doses.sql`.
++1. Esegui nell'ordine `001_init.sql`, `003_end_date.sql`, `004_time_doses.sql`, `005_start_date.sql`.
+ 2. Pubblica la funzione `api` senza verifica JWT.
+ 3. In `002_cron.sql` sostituisci il codice progetto nell'indirizzo ed eseguilo.
+ 4. Scrivi il nuovo indirizzo in `config.js`.
+@@ -156,6 +157,8 @@ Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il
+   - niente sfarfallio: l'ora si aggiorna da sola, il resto della schermata (foto compresa) si ridisegna solo se cambia.
+   - Provato in locale con browser automatico e server finto su schermi 360×640 e 412×892. **Non provato su un telefono vero né sul sito vero.**
+   - Non toccati: il pannello di Ivan (ha ancora le emoji) e il tasto "✅ L'HO PRESA" dentro la notifica di sistema (lì le icone SVG non si possono usare).
++- **Inizio terapia (25/11/2026, versione app `2026-11-25.1`)**: data facoltativa nel modulo della medicina, sopra la fine terapia, con il tasto "Da subito" per toglierla. Il giorno scelto è il primo con gli avvisi. Prima di quel giorno la medicina non manda avvisi e la mamma non la vede; nel pannello è sbiadita con "▶️ INIZIA il …". Database: migrazione `005_start_date.sql` (colonna `start_date`, vincolo inizio ≤ fine, `generate_doses` e `today_schedule` con il controllo dell'inizio). Server: `saveMed` salva `start_date` solo se l'app lo manda (un'app vecchia non lo cancella) e rifiuta una fine prima dell'inizio.
++  - Provato in locale: migrazioni 001→005 su PostgreSQL 16 con dati finti (senza inizio, inizia oggi, iniziata ieri, inizia domani, inizia tra 6 giorni: solo le prime tre compaiono e mandano l'avviso; medicina vecchia invariata; vincolo inizio dopo la fine rifiutato; 005 rieseguibile; permessi invariati); server tradotto in JavaScript con database finto (inizio e fine giusti, inizio dopo la fine, data non valida, "Da subito", app vecchia); pannello con browser automatico su 360×640 e 412×892. **Non provato su Supabase né sul telefono.**
+ 
+ ### In corso
+ - **Verifica della versione `2026-11-24.2` sul sito vero e sui telefoni.** Chi ha già la `2026-11-24.1` si aggiorna da solo; chi ha una versione più vecchia deve chiudere del tutto l'app e riaprirla.
+@@ -172,7 +175,7 @@ Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il
+   2. **Finestra per segnare in ritardo, per ogni medicina.** Scelta nel modulo: 30 minuti, 1 ora, 2 ore, 4 ore, 8 ore, "fino alla dose successiva (massimo 12 ore)". **Si chiude comunque all'orario della dose successiva della stessa medicina.** Medicine nuove: **2 ore** (è anche quando finiscono i 12 avvisi ripetuti ogni 10 minuti). Medicine già inserite: restano a 12 ore (con la chiusura alla dose successiva) finché Ivan non imposta i valori giusti **dopo aver sentito il medico**. L'allarme a Ivan deve partire anche se la finestra è più corta dei 30 minuti.
+   3. **Tasto HO SBAGLIATO.** Nella schermata "Brava!" (che diventa "Brava! Medicina A segnata" e resta circa 10 secondi) compare **in basso, dopo 1,5 secondi**, il tasto "HO SBAGLIATO – non l'ho presa": **bianco con bordo, ben distinto dal tasto verde** (il ritardo evita il doppio tocco per errore, perché sta dove prima c'era il tasto verde). Vale solo per la mamma, solo sulla sua conferma, solo entro 2 minuti. Riporta la dose a "da prendere" e **fa ripartire gli avvisi**; sul telefono di Ivan la notifica "ha preso la medicina" viene sostituita da "Mamma ha tolto la conferma" (stesso `tag`). Nel pannello la dose mostra "La mamma ha tolto la conferma alle hh:mm".
+   4. **Più medicine nello stesso momento**: schede compatte (foto piccola a sinistra, nome e quantità, tasto verde sotto), così tutti i tasti verdi stanno nello schermo anche sul telefono piccolo.
+-  - **Database (nuovo file `005_...sql`, le migrazioni vecchie non si toccano):** tabella `moments` (chiave, nome, orario, pasto sì/no, ordine) con i 4 momenti; in `config` i due valori 15 e 30; in `medicines` le colonne `slots` (per ogni volta: orario preciso **oppure** momento + prima/a/dopo, e quantità) e `late_minutes`; in `doses` le colonne `slot`, `label` (es. "Dopo colazione", salvata quando parte l'avviso), `late_until` (fino a quando si può segnare) e `undone_at`; un vincolo "al massimo una dose al giorno per medicina e momento" (così spostare un momento dopo che l'avviso è partito non manda un secondo avviso); `generate_doses` e `today_schedule` riscritte. Nel server `PENDING_HOURS` viene sostituito da `late_until`; nuove azioni per salvare i momenti e per HO SBAGLIATO.
++  - **Database (nuovo file `006_...sql`, le migrazioni vecchie non si toccano; `005` è l'inizio terapia):** tabella `moments` (chiave, nome, orario, pasto sì/no, ordine) con i 4 momenti; in `config` i due valori 15 e 30; in `medicines` le colonne `slots` (per ogni volta: orario preciso **oppure** momento + prima/a/dopo, e quantità) e `late_minutes`; in `doses` le colonne `slot`, `label` (es. "Dopo colazione", salvata quando parte l'avviso), `late_until` (fino a quando si può segnare) e `undone_at`; un vincolo "al massimo una dose al giorno per medicina e momento" (così spostare un momento dopo che l'avviso è partito non manda un secondo avviso); `generate_doses` e `today_schedule` riscritte, **mantenendo i controlli di inizio e fine terapia**. Nel server `PENDING_HOURS` viene sostituito da `late_until`; nuove azioni per salvare i momenti e per HO SBAGLIATO.
+   - **Compatibilità:** ogni medicina esistente viene convertita in "orario preciso" con gli stessi orari e quantità: per la mamma non cambia nulla finché Ivan non lega una medicina a un momento. Le colonne vecchie `times` e `time_doses` restano e il server le tiene aggiornate (l'app vecchia funziona finché non si aggiorna da sola, e si può tornare indietro). Ordine di pubblicazione: database → server → app, ogni passo compatibile con il precedente.
+   - **Prove obbligatorie prima di pubblicare:** HO SBAGLIATO riporta la dose a "da prendere" **e fa ripartire l'avviso**; HO SBAGLIATO dopo 2 minuti viene rifiutato; finestra che si chiude alla dose successiva; finestra più corta dei 30 minuti con allarme a Ivan; momento spostato dopo che l'avviso è partito (nessun doppio avviso); medicine esistenti invariate dopo la conversione.
+   - Effetto collaterale accettato: nell'elenco di oggi le righe legate a un momento sono più alte, quindi sul telefono piccolo se ne vedono meno.
+@@ -181,7 +184,6 @@ Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il
+ - Riepilogo settimanale via email (prese e dimenticate).
+ - Avviso "scorta in esaurimento" con conteggio delle compresse.
+ - Un secondo familiare che riceve gli allarmi.
+-- Data di inizio terapia (oggi c'è solo la fine).
+ - Prove automatiche salvate nell'archivio (quelle fatte finora erano script temporanei, non conservati).
+ 
+ ### Limiti noti
+@@ -228,6 +230,7 @@ Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il
+ | Finestra per segnare in ritardo impostabile per medicina, chiusa al più tardi alla dose successiva; 2 ore per le medicine nuove (24/11/2026, da fare) | Con le 12 ore fisse, in una medicina con due dosi al giorno quella del mattino resta confermabile fino all'ora di quella della sera. I valori definitivi li decide Ivan con il medico |
+ | HO SBAGLIATO in basso, bianco con bordo, visibile dopo 1,5 secondi, valido 2 minuti (24/11/2026, da fare) | Rimedia a un tocco per errore su "L'HO PRESA" senza rischiare un secondo tocco accidentale; la dose torna "da prendere" e gli avvisi ripartono |
+ | Server e database si cambiano tutti insieme in un "giro server", in un pomeriggio senza dosi vicine, dopo aver collegato il telefono della mamma (24/11/2026) | Il server è in uso reale: meno pubblicazioni e lontane dagli orari delle medicine riducono il rischio di far saltare un avviso |
++| Inizio terapia facoltativo, simile alla fine: il giorno scelto è il primo con gli avvisi; prima di allora la mamma non vede la medicina (25/11/2026) | Richiesta di Ivan dopo il collegamento del telefono della mamma. Pubblicato come piccolo passo a sé, prima del "giro server" |
+ | Si pubblica solo su `claude/medicine-reminder-app-q924p9`; il ramo locale della sessione cloud resta locale (23/11/2026) | Scelta di Ivan: un solo ramo su GitHub, che è anche quello del sito |
+ 
+ ---
+diff --git a/README.md b/README.md
+index eeadb5f..53084b6 100644
+--- a/README.md
++++ b/README.md
+@@ -21,6 +21,7 @@ App semplicissima: la mamma riceve l'avviso (nome, quantità, tipo, foto) e conf
+ - Se non conferma, l'avviso si ripete (default ogni 10 minuti, massimo 12 volte).
+ - Dopo 30 minuti senza conferma (modificabile) arriva un allarme a Ivan.
+ - Quando la mamma tocca **L'HO PRESA**, Ivan riceve la conferma.
++- Inizio terapia (facoltativo): dal giorno scelto, compreso, partono gli avvisi; prima la mamma non vede la medicina.
+ - Fine terapia (facoltativa): dopo quella data, compresa, la medicina non manda più avvisi.
+ - Stessa medicina più volte al giorno: una riga per ogni assunzione, ognuna con il suo orario e la sua quantità.
+ - Cambio di indirizzo: aprendo l'app al nuovo indirizzo si spengono da soli gli avvisi rimasti legati a qualsiasi indirizzo vecchio (niente notifiche doppie).
+@@ -29,11 +30,11 @@ App semplicissima: la mamma riceve l'avviso (nome, quantità, tipo, foto) e conf
+ - La scheda della medicina sta tutta nello schermo con il tasto verde sempre visibile: se serve si rimpiccioliscono la foto e poi le scritte.
+ - Elenco "Le medicine di oggi": verde "Presa", arancione "Da prendere" (solo se in alto c'è la scheda con il tasto verde), grigio "Più tardi", grigio "Non segnata" per una dose scaduta senza conferma.
+ - Icone: Lucide (lucide.dev, licenza ISC), copiate come SVG in `app.js`.
+-- Aggiornamento automatico: l'app controlla `version.json` e si ricarica da sola quando esce una versione nuova, mai mentre c'è una medicina da prendere sullo schermo. Versione attuale: `2026-11-24.2`.
++- Aggiornamento automatico: l'app controlla `version.json` e si ricarica da sola quando esce una versione nuova, mai mentre c'è una medicina da prendere sullo schermo. Versione attuale: `2026-11-25.1`.
+ - Fuso orario: Italia. Nessuna password: si entra con due link segreti (uno per Ivan, uno per la mamma).
+ 
+ ## Installazione (una volta sola)
+-1. Supabase: eseguire `001_init.sql`, pubblicare la funzione `api` (senza verifica JWT), eseguire `002_cron.sql` con il codice progetto.
++1. Supabase: eseguire `001_init.sql`, `003_end_date.sql`, `004_time_doses.sql`, `005_start_date.sql`, pubblicare la funzione `api` (senza verifica JWT), eseguire `002_cron.sql` con il codice progetto.
+ 2. Scrivere in `config.js` l'indirizzo `https://<progetto>.supabase.co/functions/v1/api`.
+ 3. GitHub → Settings → Pages → pubblicare il ramo (cartella `/root`).
+ 4. I link segreti sono nella tabella `config` (`admin_token`, `mom_token`): `https://<sito>/?k=<token>`.

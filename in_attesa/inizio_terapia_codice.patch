@@ -1,0 +1,157 @@
+diff --git a/app.js b/app.js
+index e7153f3..07aa609 100644
+--- a/app.js
++++ b/app.js
+@@ -2,7 +2,7 @@
+ (() => {
+   const API = window.MAMMAMED_API;
+   // versione dell'app: a ogni pubblicazione va cambiata QUI e in version.json (stesso valore)
+-  const VERSION = "2026-11-24.2";
++  const VERSION = "2026-11-25.1";
+   const $app = document.getElementById("app");
+   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+@@ -358,15 +358,17 @@
+       const days = m.days.length === 7 ? "tutti i giorni"
+         : DAYS.filter(([n]) => m.days.includes(n)).map(([, l]) => l).join(", ");
+       const ended = m.end_date && m.end_date < todayRome();
++      const notYet = m.start_date && m.start_date > todayRome();
++      const startTxt = notYet ? `<div class="muted"><b>▶️ INIZIA il ${fmtDate(m.start_date)}</b></div>` : "";
+       const endTxt = !m.end_date ? "" : ended
+         ? `<div class="muted"><b>🏁 TERAPIA FINITA il ${fmtDate(m.end_date)}</b></div>`
+         : `<div class="muted">🏁 Fino al ${fmtDate(m.end_date)}</div>`;
+-      h += `<div class="box row" ${m.active && !ended ? "" : 'style="opacity:.55"'}>
++      h += `<div class="box row" ${m.active && !ended && !notYet ? "" : 'style="opacity:.55"'}>
+         ${img ? `<img class="thumb" src="${img}" alt="">` : ""}
+         <div class="grow"><b>${esc(m.name)}</b>
+         ${m.kind ? `<div class="muted">${esc(m.kind)}</div>` : ""}
+         ${m.times.map((x) => `<div class="muted">🕒 ${esc(x)} → ${esc(doseAt(m, x))}</div>`).join("")}
+-        <div class="muted">${days}${m.active ? "" : " — IN PAUSA"}</div>${endTxt}</div>
++        <div class="muted">${days}${m.active ? "" : " — IN PAUSA"}</div>${startTxt}${endTxt}</div>
+         <button class="btn small" data-edit="${esc(m.id)}">Modifica</button></div>`;
+     }
+     h += `<button class="btn primary wide" id="add">＋ Aggiungi medicina</button>`;
+@@ -420,8 +422,12 @@
+       <label>Giorni</label>
+       <div class="days">${DAYS.map(([n, l]) =>
+         `<button type="button" data-day="${n}" class="${m.days.includes(n) ? "on" : ""}" aria-pressed="${m.days.includes(n)}">${l}</button>`).join("")}</div>
++      <label for="f-start">Inizio terapia (facoltativo)</label>
++      <div class="row"><input type="date" id="f-start" class="grow" value="${esc(m.start_date || "")}">
++        ${m.start_date ? `<button class="btn small" id="clearstart">Da subito</button>` : ""}</div>
++      <div class="muted">Il primo giorno di avvisi è quello che scegli. Se lo lasci vuoto, parte subito.</div>
+       <label for="f-end">Fine terapia (facoltativa)</label>
+-      <div class="row"><input type="date" id="f-end" class="grow" min="${todayRome()}" value="${esc(m.end_date || "")}">
++      <div class="row"><input type="date" id="f-end" class="grow" min="${m.start_date && m.start_date > todayRome() ? m.start_date : todayRome()}" value="${esc(m.end_date || "")}">
+         ${m.end_date ? `<button class="btn small" id="clearend">Senza fine</button>` : ""}</div>
+       <div class="muted">L'ultimo giorno di avvisi è quello che scegli. Se la lasci vuota, continua sempre.</div>
+       <label for="f-note">Nota per la mamma (facoltativa)</label>
+@@ -443,6 +449,7 @@
+     editing.name = v("f-name");
+     editing.kind = v("f-kind");
+     editing.note = v("f-note");
++    editing.start_date = v("f-start") || null;
+     editing.end_date = v("f-end") || null;
+     editing.active = document.getElementById("f-active").checked;
+     editing.slots = [...document.querySelectorAll("[data-time]")].map((el, i) => ({
+@@ -512,7 +519,7 @@
+         return renderForm();
+       }
+       if (t.id === "add") {
+-        editing = { name: "", kind: "", note: "", photo: null, end_date: null, slots: [{ time: "08:00", dose: "" }], days: [0, 1, 2, 3, 4, 5, 6], active: true };
++        editing = { name: "", kind: "", note: "", photo: null, start_date: null, end_date: null, slots: [{ time: "08:00", dose: "" }], days: [0, 1, 2, 3, 4, 5, 6], active: true };
+         return renderForm();
+       }
+       if (t.id === "share") {
+@@ -549,6 +556,7 @@
+       }
+       if (d.deltime !== undefined) { readForm(); editing.slots.splice(Number(d.deltime), 1); return renderForm(); }
+       if (t.id === "addtime") { readForm(); editing.slots.push({ time: "", dose: editing.slots[editing.slots.length - 1].dose }); return renderForm(); }
++      if (t.id === "clearstart") { readForm(); editing.start_date = null; return renderForm(); }
+       if (t.id === "clearend") { readForm(); editing.end_date = null; return renderForm(); }
+       if (t.id === "delphoto") { readForm(); editing.photo = null; editing.photoChanged = true; return renderForm(); }
+       if (t.id === "cancel") { editing = null; return renderAdmin(); }
+@@ -567,8 +575,9 @@
+         if (m.slots.some((x) => !x.dose)) return toast("Scrivi la quantità per ogni orario");
+         if (!m.days.length) return toast("Scegli almeno un giorno");
+         if (new Set(times).size !== times.length) return toast("Ci sono due orari uguali");
++        if (m.start_date && m.end_date && m.start_date > m.end_date) return toast("La fine terapia è prima dell'inizio");
+         const time_doses = Object.fromEntries(m.slots.map((x) => [x.time, x.dose]));
+-        const med = { id: m.id, name: m.name, dose: m.slots[0].dose, time_doses, kind: m.kind, note: m.note, times, days: m.days, active: m.active, end_date: m.end_date || null };
++        const med = { id: m.id, name: m.name, dose: m.slots[0].dose, time_doses, kind: m.kind, note: m.note, times, days: m.days, active: m.active, start_date: m.start_date || null, end_date: m.end_date || null };
+         if (m.photoChanged) med.photo = m.photo;
+         t.disabled = true;
+         try {
+diff --git a/supabase/functions/api/index.ts b/supabase/functions/api/index.ts
+index 0e17f68..182c68e 100644
+--- a/supabase/functions/api/index.ts
++++ b/supabase/functions/api/index.ts
+@@ -207,6 +207,15 @@ async function saveMed(m: Record<string, unknown>) {
+   const end = m.end_date ? String(m.end_date) : null;
+   if (end && !/^\d{4}-\d{2}-\d{2}$/.test(end)) return { error: "Data di fine non valida." };
+   row.end_date = end;
++  // inizio terapia: si aggiorna solo se arriva (un'app vecchia che non lo manda non lo cancella)
++  if (m.start_date !== undefined) {
++    const start = m.start_date ? String(m.start_date) : null;
++    if (start && !/^\d{4}-\d{2}-\d{2}$/.test(start)) return { error: "Data di inizio non valida." };
++    row.start_date = start;
++  }
++  const startCheck = row.start_date !== undefined ? row.start_date as string | null
++    : m.id ? (await db.from("medicines").select("start_date").eq("id", String(m.id)).single()).data?.start_date ?? null : null;
++  if (startCheck && end && startCheck > end) return { error: "La fine terapia è prima dell'inizio." };
+   if (m.photo !== undefined) {
+     const p = m.photo === null ? null : String(m.photo);
+     if (p && (!p.startsWith("data:image/") || p.length > 400_000)) return { error: "Foto non valida." };
+diff --git a/version.json b/version.json
+index 8a19b1d..911ea5e 100644
+--- a/version.json
++++ b/version.json
+@@ -1 +1 @@
+-{ "v": "2026-11-24.2" }
++{ "v": "2026-11-25.1" }
+diff --git a/supabase/migrations/005_start_date.sql b/supabase/migrations/005_start_date.sql
+new file mode 100644
+index 0000000..3e4129b
+--- /dev/null
++++ b/supabase/migrations/005_start_date.sql
+@@ -0,0 +1,41 @@
++-- Inizio terapia: prima di questa data la medicina non genera avvisi (il giorno scelto è il primo con gli avvisi)
++alter table medicines add column if not exists start_date date;
++alter table medicines drop constraint if exists medicines_start_before_end;
++alter table medicines add constraint medicines_start_before_end
++  check (start_date is null or end_date is null or start_date <= end_date);
++
++create or replace function generate_doses() returns void
++language sql set search_path = public as $$
++  insert into doses (medicine_id, due_at, name, dose, kind, note)
++  select m.id, x.ts, m.name, coalesce(nullif(m.time_doses->>t, ''), m.dose), m.kind, m.note
++  from medicines m
++  cross join unnest(m.times) t
++  cross join lateral (
++    select (((now() at time zone 'Europe/Rome')::date + t::time) at time zone 'Europe/Rome') as ts
++  ) x
++  where m.active
++    and (m.start_date is null or (now() at time zone 'Europe/Rome')::date >= m.start_date)
++    and (m.end_date is null or (now() at time zone 'Europe/Rome')::date <= m.end_date)
++    and extract(dow from now() at time zone 'Europe/Rome')::int = any (m.days)
++    and x.ts <= now()
++    and x.ts > greatest(m.updated_at, now() - interval '60 minutes')
++  on conflict (medicine_id, due_at) do nothing;
++$$;
++
++create or replace function today_schedule()
++returns table (medicine_id uuid, name text, dose text, kind text, "time" text,
++               due_at timestamptz, dose_id uuid, taken_at timestamptz)
++language sql stable set search_path = public as $$
++  select m.id, m.name, coalesce(d.dose, nullif(m.time_doses->>t, ''), m.dose), m.kind, t, x.ts, d.id, d.taken_at
++  from medicines m
++  cross join unnest(m.times) t
++  cross join lateral (
++    select (((now() at time zone 'Europe/Rome')::date + t::time) at time zone 'Europe/Rome') as ts
++  ) x
++  left join doses d on d.medicine_id = m.id and d.due_at = x.ts
++  where m.active
++    and (m.start_date is null or (now() at time zone 'Europe/Rome')::date >= m.start_date)
++    and (m.end_date is null or (now() at time zone 'Europe/Rome')::date <= m.end_date)
++    and extract(dow from now() at time zone 'Europe/Rome')::int = any (m.days)
++  order by x.ts, m.name;
++$$;
