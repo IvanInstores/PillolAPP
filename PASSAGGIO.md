@@ -239,3 +239,20 @@ Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il 
 - Registrare sempre decisioni e novità (in questo file e nel `README.md`).
 - Dire le cose come stanno, anche quando una scelta non convince.
 - Cancellare dati solo su richiesta esplicita.
+
+---
+
+## 9. Coordinamento con le altre chat di Ivan (02/12/2026)
+
+Dopo una "jam session" tra le chat di Ivan (Hub, BankIA, MENTAT, IDEAS, PillolAPP), Ivan ha deciso. Le regole fisse sono in `CLAUDE.md`; qui il promemoria di cosa comportano per PillolAPP.
+
+| Decisione di Ivan | Cosa comporta per PillolAPP |
+|---|---|
+| Ognuna fa il suo lavoro, anche se è un doppione; nessuna compromette le altre; meglio a PC spento | Il controllo ogni minuto gira già a PC spento (pg_cron nel cloud). PillolAPP non tocca dati o attività delle altre chat |
+| Le attività inutili le elimina solo Ivan, dopo aver sentito tutte | PillolAPP non ha attività pianificate di Claude: oggi nulla da eliminare |
+| Priorità a Hub, MENTAT e BankIA rispetto a IDEAS e PillolAPP | In caso di contrasto senza accordo decidono quelle tre |
+| Nessuno tocca il progetto Supabase della mamma né i dati di salute | Vale per tutte le altre chat |
+| **PillolAPP lascia Supabase** per liberare il posto gratuito a un progetto di MENTAT (per esempio spostandosi su Cloudflare, come IDEAS) | **Piano da preparare e far approvare a Ivan; per ora non si fa nulla.** Finché il trasloco non è deciso, non conviene fare il "giro server" su Supabase: va costruito direttamente sulla piattaforma nuova. L'inizio terapia è pronto in locale (non pubblicato): Ivan decide se pubblicarlo prima su Supabase o insieme al trasloco |
+| La riga «il controllo ogni minuto gira? sì/no» va nel riepilogo di MENTAT (quando ci sarà), non in quello dell'Hub | Va previsto un controllo di stato senza dati di salute: solo ora dell'ultimo controllo ed esito (proposta nel messaggio del 02/12/2026; da progettare con il trasloco) |
+
+Nel cloud di claude.ai non ci sono promemoria di PillolAPP. Proposto (non deciso): un promemoria per quando Ivan avrà sentito il medico, per impostare la finestra di ritardo di ogni medicina (parte del "giro server").

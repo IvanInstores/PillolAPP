@@ -53,3 +53,17 @@ Regole pratiche:
 - Lato mamma niente emoji: solo icone Lucide in SVG (in `ICONS` dentro `app.js`). La spunta vuol dire solo "medicina presa/segnata".
 - L'app dice solo quello che sa: "Non segnata", non "Non presa".
 - Modifiche grafiche: prima si mostrano a Ivan le schermate "prima e dopo" con dati finti (telefono piccolo e normale), si pubblica solo dopo il suo ok.
+
+## Regole comuni tra le chat di Ivan (decise da Ivan il 02/12/2026, dopo la jam session) — FISSE
+Le chat di Ivan sono: Hub, BankIA, MENTAT, IDEAS, PillolAPP.
+- Ognuna fa il suo lavoro, anche se è un doppione.
+- Nessuna attività compromette quella di un'altra (per esempio: non cancellare o spostare posta, file o dati che un'altra usa).
+- Meglio attività che girano a PC spento.
+- Le attività inutili, accese o spente, le elimina **solo Ivan**, dopo aver sentito tutte le chat. PillolAPP non elimina attività di nessuno.
+- **Priorità**: Hub, MENTAT e BankIA vengono prima di IDEAS e PillolAPP. Se le idee contrastano e non si trova un accordo, decidono quelle tre.
+- Il registro comune sta nella cartella della guida di Claude Code (non in questo archivio).
+
+## Regole di PillolAPP verso le altre chat (02/12/2026) — FISSE
+- **Nessuno tocca il progetto Supabase della mamma (`mammamed`) né i dati di salute.** Nemmeno le altre chat in sola lettura.
+- **PillolAPP lascerà Supabase** per liberare il posto gratuito a un progetto di MENTAT (decisione di Ivan, 02/12/2026), per esempio spostandosi su Cloudflare come IDEAS. **Non si fa nulla finché Ivan non approva il piano** (vedi `PASSAGGIO.md`, sezione 9). Il trasloco deve tenere attivi gli allarmi della mamma: prove prima, pubblicazione in un momento senza dosi vicine.
+- La riga «il controllo ogni minuto gira? sì/no» andrà nel riepilogo di **MENTAT** (quando ci sarà), **non** in quello dell'Hub. MENTAT deve poterlo sapere **senza vedere dati di salute**: solo ora dell'ultimo controllo ed esito.
