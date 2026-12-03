@@ -4,10 +4,10 @@ Documento di consegna per chi riparte da zero, senza la conversazione in cui il 
 Ultimo aggiornamento: 3 dicembre 2026.
 
 ## Stato in breve (03/12/2026): leggere per primo
-- **L'app è IN PAUSA.** Sui telefoni (mamma e Ivan) compare «L'app è in pausa. Se ti serve, chiama Ivan.» e l'app non chiama il server. Versione pubblicata: `2026-12-03.1`. Il messaggio è acceso da `self.PILLOLAPP_PAUSA = true;` in `config.js`.
+- **App collegata a Cloudflare, pausa tolta: versione `2026-12-03.2`, pubblicata il 03/12/2026 alle 23:49 con il sì di Ivan** (nessuna dose in quel momento). GitHub ha completato la pubblicazione [V]. I link vecchi non valgono più: Ivan deve aprire i link nuovi sui due telefoni.
 - **Il progetto Supabase `mammamed` è in pausa** (messo in pausa il 03/12/2026 con il sì di Ivan), **mai cancellato**. Il ripristino con un click vale **fino al 2027-03-03**: prima di quella data si decide tra trasloco e ripristino. Controllo ogni minuto, avvisi, allarme e pannello sono fermi.
 - **Nessuna cura attiva** e la mamma oggi non dipende da PillolAPP (verificato da Ivan il 03/12/2026).
-- **Trasloco su Cloudflare: IN CORSO dal 03/12/2026 (via di Ivan).** Server (`pillolapp`, Worker + D1 + controllo ogni minuto) **pubblicato su Cloudflare** e provato in locale (42 prove). **L'app punta ancora al vecchio server ed è in pausa:** manca la pubblicazione dell'app (indirizzo nuovo, via la pausa, versione nuova) **con il sì di Ivan sull'orario**, poi i link nuovi sui due telefoni. Dettagli: sezione 9, «Trasloco: cosa è stato fatto il 03/12/2026».
+- **Trasloco su Cloudflare: IN CORSO dal 03/12/2026 (via di Ivan).** Server (`pillolapp`, Worker + D1 + controllo ogni minuto) **pubblicato su Cloudflare** e provato in locale (42 prove). App pubblicata (versione `2026-12-03.2`). **Manca:** link nuovi e avvisi sui due telefoni, prova di un avviso vero. Dettagli: sezione 9, «Trasloco: cosa è stato fatto il 03/12/2026».
 - **Nel server nuovo vanno costruiti:** inizio terapia (patch di riferimento in `in_attesa/`), momenti della giornata, finestra di ritardo per medicina, tasto HO SBAGLIATO. **Fino ad allora niente medicine nuove con più dosi al giorno.**
 - **Regole fisse:** vedi `CLAUDE.md`. In breve: nessun push che pubblichi l'app senza il sì di Ivan sull'orario; prima le tavole «prima e dopo» con dati finti; documenti e codice in commit separati; mai chiavi o dati di salute nei file; mai cancellare Supabase.
 - **Sicurezza dei dati:** la copia della configurazione tecnica fatta il 03/12/2026 sta solo nel contenitore di lavoro (non durevole): la copia vera è il progetto in pausa. Dove tenerne una durevole lo sceglie Ivan.
@@ -168,7 +168,7 @@ Dal 03/12/2026 l'app è in pausa: aprendo il link segreto si vede il messaggio d
   - Non toccati: il pannello di Ivan (ha ancora le emoji) e il tasto "✅ L'HO PRESA" dentro la notifica di sistema (lì le icone SVG non si possono usare).
 
 ### In corso
-- **Trasloco su Cloudflare:** server pubblicato il 03/12/2026, app non ancora collegata. Prossimi passi nella sezione 9, «Trasloco: cosa è stato fatto il 03/12/2026».
+- **Trasloco su Cloudflare:** server e app pubblicati il 03/12/2026 (versione `2026-12-03.2`); mancano i link nuovi sui telefoni e la prova di un avviso vero. Prossimi passi nella sezione 9, «Trasloco: cosa è stato fatto il 03/12/2026».
 - **Messaggio di pausa:** visto da Ivan sul suo telefono (03/12/2026, sera). **Non ancora confermato sul telefono della mamma**: se vede ancora «Manca la connessione», basta che chiuda e riapra l'app.
 - **Promemoria proposto, non creato:** a metà febbraio 2027, per ricordare la scadenza del 2027-03-03.
 
@@ -382,8 +382,7 @@ Ivan ha dato il sì dopo aver visto il messaggio di pausa sul suo telefono. Il p
 - Indirizzo del Worker chiamato da fuori: questa sessione non lo raggiunge (rete limitata); verificato solo dal database.
 
 **Prossimi passi (in ordine)**
-1. **Sì di Ivan sull'orario** per pubblicare l'app (oggi nessuna dose: si chiedono comunque gli orari).
-2. Pubblicare l'app: in `config.js` l'indirizzo nuovo e via la riga della pausa; versione nuova in `app.js` e `version.json`.
+1. ~~Sì di Ivan sull'orario~~ e 2. ~~pubblicazione dell'app~~: **fatti il 03/12/2026, versione `2026-12-03.2`** (indirizzo nuovo in `config.js`, tolta la riga della pausa).
 3. Ivan legge il **suo** link nuovo: Cloudflare → Storage & Databases → D1 → `pillolapp` → Console → `SELECT value FROM config WHERE key = 'admin_token';` e apre `https://ivaninstores.github.io/PillolAPP/?k=<chiave>` sul suo telefono. Claude non la scrive mai, né in chat né nei file.
 4. Dal pannello: «Attiva gli avvisi», prova avviso a Ivan; poi il link della mamma (lo mostra il pannello) aperto sul telefono della mamma, «Attiva gli avvisi», prova avviso.
 5. MENTAT: il link dello stato è `https://pillolapp.idee-instores.workers.dev/stato?k=<chiave di stato>` (riga `status_token`); risponde solo «sì/NO», ora dell'ultimo giro ed esito.
