@@ -16,10 +16,10 @@ Chiunque può leggere ogni file e tutta la cronologia. Quindi mai, in nessun fil
 - dati personali: nomi di medicine reali della mamma, numeri di telefono, email, indirizzi, foto.
 
 Regole pratiche:
-- Le chiavi stanno solo nella tabella `config` di Supabase. Nei file si scrive `<chiave>` come segnaposto.
+- Le chiavi stanno solo nella tabella `config` del database (dal 03/12/2026 D1 `pillolapp` su Cloudflare; prima Supabase). Nei file si scrive `<chiave>` come segnaposto.
 - Negli esempi e nelle prove usa dati finti (es. "PROVA", "Medicina A").
 - Prima di ogni commit controlla che nel diff non ci sia nulla dell'elenco sopra.
-- Se una chiave finisce per errore nell'archivio: cancellarla dal file non basta (resta nella cronologia). Va cambiata subito nella tabella `config` e vanno riaperti i link nuovi sui due telefoni.
+- Se una chiave finisce per errore nell'archivio: cancellarla dal file non basta (resta nella cronologia). Va cambiata subito nella tabella `config` (D1 `pillolapp`) e vanno riaperti i link nuovi sui due telefoni.
 - L'indirizzo del server in `config.js` è pubblico per natura e può restare.
 
 ## Come si pubblicano le modifiche
@@ -27,8 +27,9 @@ Regole pratiche:
 |---|---|
 | App (`index.html`, `app.js`, `style.css`, `sw.js`, `version.json`, `manifest.webmanifest`, `icons/`) | `git commit` + `git push` sul ramo: GitHub Pages si aggiorna da solo in 1-2 minuti |
 | **Numero di versione** | A ogni pubblicazione dell'app va cambiato in **due punti con lo stesso valore**: `VERSION` in `app.js` e `v` in `version.json` (formato `AAAA-MM-GG.n`). Senza, i telefoni con l'app aperta restano sulla versione vecchia. Dire sempre a Ivan il numero pubblicato |
-| Server (`supabase/functions/api/index.ts`) | Il push non basta: va ripubblicata la funzione `api` su Supabase, **con verifica JWT disattivata** (il server controlla da solo le chiavi) |
-| Database | Nuovo file numerato in `supabase/migrations/` (es. `005_...sql`), da eseguire anche su Supabase. Mai modificare una migrazione già eseguita |
+| Server (`cloudflare/src/`), dal 03/12/2026 | Il push non basta: da `cloudflare/` si esegue `npx wrangler deploy` (Worker `pillolapp`, account Cloudflare condiviso con IDEAS) |
+| Server vecchio (`supabase/functions/api/index.ts`) | Supabase in pausa: non si ripubblica |
+| Database | Nuovo file numerato in `cloudflare/migrations/` (es. `0002_...sql`), poi `npx wrangler d1 migrations apply pillolapp --remote`. Mai modificare una migrazione già eseguita |
 
 - Archivio: `IvanInstores/PillolAPP`. Sito: `https://ivaninstores.github.io/PillolAPP/` (i link segreti sono `https://ivaninstores.github.io/PillolAPP/?k=<chiave>`).
 - **Maiuscole e minuscole contano** nell'indirizzo del sito: va scritto sempre `/PillolAPP/`. I vecchi `/pillolapp/` e `/MAMMAMED/` danno errore 404. Se l'archivio cambia ancora nome, cambia l'indirizzo e i telefoni vanno ricollegati.
@@ -79,7 +80,7 @@ Le chat di Ivan sono: Hub, BankIA, MENTAT, IDEAS, PillolAPP.
 
 ## Aggiunte di chiusura della jam (02/12/2026) — FISSE
 - **Fino al trasloco su Cloudflare non si inseriscono medicine nuove con più dosi al giorno.** La finestra per segnare in ritardo, impostabile per medicina, arriva col trasloco. Se Ivan ne chiede una, glielo ricordo prima di procedere.
-- **Il trasloco non parte** finché Ivan non lo dice e finché la guida non conferma se l'account Cloudflare è lo stesso di IDEAS.
+- **Trasloco partito il 03/12/2026** (via di Ivan, senza aspettare IDEAS). Verificato poi: l'account Cloudflare è lo stesso di IDEAS. **Mai toccare il Worker e il database `idee-promemoria` di IDEAS.**
 - Nessuna attività di PillolAPP nel giro del mattino dell'Hub.
 - Nessun commit o push che pubblichi l'app senza il sì di Ivan sull'orario. Documenti e codice si separano sempre in commit diversi.
 - **Messaggio di pausa:** finché `self.PILLOLAPP_PAUSA = true;` è in `config.js` l'app non parla con il server (né la mamma né il pannello di Ivan). Toglierlo solo con il sì di Ivan, con un nuovo numero di versione.

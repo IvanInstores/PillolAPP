@@ -7,7 +7,7 @@ Ultimo aggiornamento: 3 dicembre 2026.
 - **L'app è IN PAUSA.** Sui telefoni (mamma e Ivan) compare «L'app è in pausa. Se ti serve, chiama Ivan.» e l'app non chiama il server. Versione pubblicata: `2026-12-03.1`. Il messaggio è acceso da `self.PILLOLAPP_PAUSA = true;` in `config.js`.
 - **Il progetto Supabase `mammamed` è in pausa** (messo in pausa il 03/12/2026 con il sì di Ivan), **mai cancellato**. Il ripristino con un click vale **fino al 2027-03-03**: prima di quella data si decide tra trasloco e ripristino. Controllo ogni minuto, avvisi, allarme e pannello sono fermi.
 - **Nessuna cura attiva** e la mamma oggi non dipende da PillolAPP (verificato da Ivan il 03/12/2026).
-- **Prossimo lavoro: trasloco su Cloudflare** (Worker + D1 + Cron Trigger), piano approvato, **non iniziato**: parte quando lo dice Ivan, dopo le cose dell'Hub, e solo dopo aver confermato con IDEAS se l'account Cloudflare è lo stesso (Ivan ritiene di sì, non verificato). Piano completo in fondo, sezione 9.
+- **Trasloco su Cloudflare: IN CORSO dal 03/12/2026 (via di Ivan).** Server (`pillolapp`, Worker + D1 + controllo ogni minuto) **pubblicato su Cloudflare** e provato in locale (42 prove). **L'app punta ancora al vecchio server ed è in pausa:** manca la pubblicazione dell'app (indirizzo nuovo, via la pausa, versione nuova) **con il sì di Ivan sull'orario**, poi i link nuovi sui due telefoni. Dettagli: sezione 9, «Trasloco: cosa è stato fatto il 03/12/2026».
 - **Nel server nuovo vanno costruiti:** inizio terapia (patch di riferimento in `in_attesa/`), momenti della giornata, finestra di ritardo per medicina, tasto HO SBAGLIATO. **Fino ad allora niente medicine nuove con più dosi al giorno.**
 - **Regole fisse:** vedi `CLAUDE.md`. In breve: nessun push che pubblichi l'app senza il sì di Ivan sull'orario; prima le tavole «prima e dopo» con dati finti; documenti e codice in commit separati; mai chiavi o dati di salute nei file; mai cancellare Supabase.
 - **Sicurezza dei dati:** la copia della configurazione tecnica fatta il 03/12/2026 sta solo nel contenitore di lavoro (non durevole): la copia vera è il progetto in pausa. Dove tenerne una durevole lo sceglie Ivan.
@@ -103,6 +103,7 @@ Tutte in `POST` sull'unico indirizzo, con corpo JSON `{ "action": "...", "k": "<
 | **GitHub** | Codice | Archivio `IvanInstores/PillolAPP` |
 | **GitHub Pages** | Pubblicazione del sito | Dal ramo `claude/medicine-reminder-app-q924p9`, cartella `/ (root)`. Indirizzo: `https://ivaninstores.github.io/PillolAPP/` (maiuscole e minuscole contano) |
 | **Supabase** | Database e server | Progetto `mammamed`, codice `jqwtcbnfgbfazyjokuzs`, regione `eu-central-1`, organizzazione "Ivan Personale". Server: `https://jqwtcbnfgbfazyjokuzs.supabase.co/functions/v1/api`. **IN PAUSA dal 03/12/2026** (ripristinabile con un click fino al 2027-03-03) |
+| **Cloudflare** (dal 03/12/2026) | Server, database, controllo ogni minuto | Account **condiviso con IDEAS** (verificato). Worker `pillolapp`: `https://pillolapp.idee-instores.workers.dev`. Database D1 `pillolapp` (Europa occidentale). Controllo ogni minuto: Cron Trigger `* * * * *`. Codice in `cloudflare/`. Accesso di Claude: token API salvato nell'ambiente cloud «SALUTE» (mai nei file) |
 | **Servizi push dei browser** | Consegna notifiche | Google (Android/Chrome) e Apple (iPhone): nessun account da gestire |
 
 ### Chiavi di accesso (importante)
@@ -167,7 +168,7 @@ Dal 03/12/2026 l'app è in pausa: aprendo il link segreto si vede il messaggio d
   - Non toccati: il pannello di Ivan (ha ancora le emoji) e il tasto "✅ L'HO PRESA" dentro la notifica di sistema (lì le icone SVG non si possono usare).
 
 ### In corso
-- **Trasloco su Cloudflare:** approvato, non iniziato. Aspetta il via di Ivan (dopo le cose dell'Hub) e la conferma dell'account con IDEAS. Prima della scadenza del 2027-03-03 va deciso: trasloco o ripristino di Supabase.
+- **Trasloco su Cloudflare:** server pubblicato il 03/12/2026, app non ancora collegata. Prossimi passi nella sezione 9, «Trasloco: cosa è stato fatto il 03/12/2026».
 - **Messaggio di pausa:** visto da Ivan sul suo telefono (03/12/2026, sera). **Non ancora confermato sul telefono della mamma**: se vede ancora «Manca la connessione», basta che chiuda e riapra l'app.
 - **Promemoria proposto, non creato:** a metà febbraio 2027, per ricordare la scadenza del 2027-03-03.
 
@@ -356,3 +357,37 @@ Ivan ha dato il sì dopo aver visto il messaggio di pausa sul suo telefono. Il p
 - **Come si riprende:** dal pannello di Supabase, progetto `mammamed`, «Resume project» (Ivan), oppure con lo strumento di ripristino (Claude, con il sì di Ivan). Poi, per togliere il messaggio dall'app: cancellare `self.PILLOLAPP_PAUSA = true;` da `config.js` e pubblicare con un nuovo numero di versione. **[S]** Il controllo ogni minuto è dentro il database, quindi dovrebbe ripartire da solo: da verificare al ripristino.
 - **Cosa resta salvato:** il progetto Supabase, in pausa, con tutti i dati. La copia della configurazione tecnica fatta il 03/12 sta solo nel contenitore di lavoro (non durevole), quindi **l'originale in pausa è la copia vera**.
 - **Dopo il ripristino i telefoni** potrebbero dover riaprire l'app per rinnovare il collegamento agli avvisi: **[S]** da verificare.
+
+### Trasloco: cosa è stato fatto il 03/12/2026 (via di Ivan)
+
+**Decisioni di Ivan (03/12/2026)**
+| Decisione | Perché / cosa comporta |
+|---|---|
+| Supabase resta **in pausa, non si tocca** | Per «pulirlo» andrebbe ripreso, e rioccuperebbe il posto gratuito di MENTAT. È la rete di sicurezza finché Cloudflare non va. Cancellarlo resta vietato salvo ordine esplicito di Ivan |
+| Ramo automatico `claude/epic-ride-d2ljbp` da togliere | Online non esisteva già più; tolta la copia locale |
+| Hub a posto; **si parte senza aspettare IDEAS** | Poi verificato da Claude: **l'account Cloudflare è lo stesso di IDEAS** (c'è il loro Worker `idee-promemoria`, con 1 controllo ogni minuto). Con PillolAPP i controlli pianificati sono 2 |
+| **Chiavi nuove** (link e avvisi) e ricollegamento dei 2 telefoni | La copia della configurazione del 03/12 era nel vecchio contenitore ed è persa; recuperarla voleva dire riprendere Supabase |
+| Niente «2 giorni a vuoto» in parallelo | Nessuna cura attiva: basta la prova in locale più un avviso vero |
+
+**Fatto [V]**
+- Codice del server in `cloudflare/`: `src/index.js` (stesse azioni del vecchio server: l'app cambia solo indirizzo), `src/webpush.js` (avvisi scritti con WebCrypto, perché la libreria di prima non gira su Cloudflare), `migrations/0001_init.sql` (database), `test/` (prove).
+- Già dentro il server nuovo: **inizio terapia** (`start_date`, si salva solo se l'app lo manda; il pannello di oggi non ha ancora il campo), stato per MENTAT, dosi delle 23:xx che non si perdono dopo mezzanotte.
+- Prove in locale con dati finti, **42 su 42 superate**: ore italiane (inverno, estate, giorni del cambio d'ora, mezzanotte), chiavi, avvisi cifrati e decifrati da un finto telefono, ripetizione ogni 15 minuti, allarme a Ivan dopo 45 una volta sola, nessun doppione, conferma, annulla, inizio e fine terapia, medicina spenta, cancellazione, impostazioni, telefono scollegato tolto, stato per MENTAT senza dati di salute. App vera (pannello e schermata mamma) collegata al server locale: si apre senza errori.
+- Su Cloudflare: database `pillolapp` creato in **Europa occidentale** (un primo database creato in America, vuoto, è stato cancellato subito), struttura caricata, Worker pubblicato, controllo ogni minuto acceso. Chiavi nuove create dal database: `admin_token`, `mom_token`, `status_token` (per MENTAT); la coppia di chiavi degli avvisi nasce al primo uso. Impostazioni: ripetizione 15 minuti, allarme 45.
+- **Controllo ogni minuto su Cloudflare: gira** (primo giro registrato il 03/12/2026 alle 23:44 ora italiana, esito «ok»; letto dalla tabella `stato`, senza dati di salute).
+
+**Non ancora provato**
+- Avviso vero su un telefono (Google/Apple) partito da Cloudflare.
+- Tempo di calcolo del piano gratuito con più avvisi insieme.
+- Indirizzo del Worker chiamato da fuori: questa sessione non lo raggiunge (rete limitata); verificato solo dal database.
+
+**Prossimi passi (in ordine)**
+1. **Sì di Ivan sull'orario** per pubblicare l'app (oggi nessuna dose: si chiedono comunque gli orari).
+2. Pubblicare l'app: in `config.js` l'indirizzo nuovo e via la riga della pausa; versione nuova in `app.js` e `version.json`.
+3. Ivan legge il **suo** link nuovo: Cloudflare → Storage & Databases → D1 → `pillolapp` → Console → `SELECT value FROM config WHERE key = 'admin_token';` e apre `https://ivaninstores.github.io/PillolAPP/?k=<chiave>` sul suo telefono. Claude non la scrive mai, né in chat né nei file.
+4. Dal pannello: «Attiva gli avvisi», prova avviso a Ivan; poi il link della mamma (lo mostra il pannello) aperto sul telefono della mamma, «Attiva gli avvisi», prova avviso.
+5. MENTAT: il link dello stato è `https://pillolapp.idee-instores.workers.dev/stato?k=<chiave di stato>` (riga `status_token`); risponde solo «sì/NO», ora dell'ultimo giro ed esito.
+6. Dopo qualche giorno senza problemi: decidere con Ivan cosa fare di Supabase (resta in pausa; ripristino possibile fino al 2027-03-03).
+7. Poi, con le tavole «prima e dopo»: campo inizio terapia nel pannello, momenti della giornata, finestra di ritardo per medicina, tasto HO SBAGLIATO.
+
+**Come si pubblica il server su Cloudflare:** dalla cartella `cloudflare/`: `npx wrangler deploy` (con il token nell'ambiente). Le modifiche al database: nuovo file numerato in `cloudflare/migrations/` e `npx wrangler d1 migrations apply pillolapp --remote`. Mai modificare una migrazione già eseguita.
