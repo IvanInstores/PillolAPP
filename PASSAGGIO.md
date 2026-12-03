@@ -1,7 +1,16 @@
 # PASSAGGIO – PillolAPP
 
 Documento di consegna per chi riparte da zero, senza la conversazione in cui il progetto è nato.
-Ultimo aggiornamento: 25 novembre 2026.
+Ultimo aggiornamento: 3 dicembre 2026.
+
+## Stato in breve (03/12/2026): leggere per primo
+- **L'app è IN PAUSA.** Sui telefoni (mamma e Ivan) compare «L'app è in pausa. Se ti serve, chiama Ivan.» e l'app non chiama il server. Versione pubblicata: `2026-12-03.1`. Il messaggio è acceso da `self.PILLOLAPP_PAUSA = true;` in `config.js`.
+- **Il progetto Supabase `mammamed` è in pausa** (messo in pausa il 03/12/2026 con il sì di Ivan), **mai cancellato**. Il ripristino con un click vale **fino al 2027-03-03**: prima di quella data si decide tra trasloco e ripristino. Controllo ogni minuto, avvisi, allarme e pannello sono fermi.
+- **Nessuna cura attiva** e la mamma oggi non dipende da PillolAPP (verificato da Ivan il 03/12/2026).
+- **Prossimo lavoro: trasloco su Cloudflare** (Worker + D1 + Cron Trigger), piano approvato, **non iniziato**: parte quando lo dice Ivan, dopo le cose dell'Hub, e solo dopo aver confermato con IDEAS se l'account Cloudflare è lo stesso (Ivan ritiene di sì, non verificato). Piano completo in fondo, sezione 9.
+- **Nel server nuovo vanno costruiti:** inizio terapia (patch di riferimento in `in_attesa/`), momenti della giornata, finestra di ritardo per medicina, tasto HO SBAGLIATO. **Fino ad allora niente medicine nuove con più dosi al giorno.**
+- **Regole fisse:** vedi `CLAUDE.md`. In breve: nessun push che pubblichi l'app senza il sì di Ivan sull'orario; prima le tavole «prima e dopo» con dati finti; documenti e codice in commit separati; mai chiavi o dati di salute nei file; mai cancellare Supabase.
+- **Sicurezza dei dati:** la copia della configurazione tecnica fatta il 03/12/2026 sta solo nel contenitore di lavoro (non durevole): la copia vera è il progetto in pausa. Dove tenerne una durevole lo sceglie Ivan.
 
 ---
 
@@ -93,13 +102,13 @@ Tutte in `POST` sull'unico indirizzo, con corpo JSON `{ "action": "...", "k": "<
 |---|---|---|
 | **GitHub** | Codice | Archivio `IvanInstores/PillolAPP` |
 | **GitHub Pages** | Pubblicazione del sito | Dal ramo `claude/medicine-reminder-app-q924p9`, cartella `/ (root)`. Indirizzo: `https://ivaninstores.github.io/PillolAPP/` (maiuscole e minuscole contano) |
-| **Supabase** | Database e server | Progetto `mammamed`, codice `jqwtcbnfgbfazyjokuzs`, regione `eu-central-1`, organizzazione "Ivan Personale". Server: `https://jqwtcbnfgbfazyjokuzs.supabase.co/functions/v1/api` |
+| **Supabase** | Database e server | Progetto `mammamed`, codice `jqwtcbnfgbfazyjokuzs`, regione `eu-central-1`, organizzazione "Ivan Personale". Server: `https://jqwtcbnfgbfazyjokuzs.supabase.co/functions/v1/api`. **IN PAUSA dal 03/12/2026** (ripristinabile con un click fino al 2027-03-03) |
 | **Servizi push dei browser** | Consegna notifiche | Google (Android/Chrome) e Apple (iPhone): nessun account da gestire |
 
 ### Chiavi di accesso (importante)
 - Non ci sono password. Si entra con due **link segreti**: `https://ivaninstores.github.io/PillolAPP/?k=<chiave>` (partono da `/PillolAPP/`, con le maiuscole: i link salvati con `/pillolapp/` o `/MAMMAMED/` non funzionano più).
 - Le chiavi **non sono in questo archivio**, perché è pubblico. Stanno nella tabella `config` di Supabase, righe `admin_token` (Ivan) e `mom_token` (mamma).
-- Per leggerle: Supabase → progetto `mammamed` → Table Editor → `config`.
+- Per leggerle: Supabase → progetto `mammamed` → Table Editor → `config`. **Dal 03/12/2026 il progetto è in pausa: prima va ripristinato** («Resume project»).
 - Per cambiarle (se un link finisce in mani sbagliate): modifica il valore nella tabella. I vecchi link smettono di funzionare e vanno riaperti quelli nuovi su entrambi i telefoni.
 
 ---
@@ -107,13 +116,13 @@ Tutte in `POST` sull'unico indirizzo, con corpo JSON `{ "action": "...", "k": "<
 ## 5. Come si avvia
 
 ### Usare l'app (già online)
-Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il link segreto.
+Dal 03/12/2026 l'app è in pausa: aprendo il link segreto si vede il messaggio di pausa. Prima non c'era niente da avviare: sito e server erano già pubblicati e bastava aprire il link segreto.
 
 ### Lavorarci dal PC
 1. Scarica l'archivio: `git clone https://github.com/IvanInstores/PillolAPP.git`
 2. Entra nella cartella e passa al ramo: `git checkout claude/medicine-reminder-app-q924p9`
 3. Per vedere l'app in locale serve un piccolo server web (un service worker non funziona aprendo il file con doppio clic). Per esempio: `python -m http.server 8000`, poi apri `http://localhost:8000/?k=<chiave>`.
-4. L'app in locale parla con il server vero: le modifiche ai dati sono reali.
+4. Fino al 03/12/2026 l'app in locale parlava con il server vero (le modifiche ai dati erano reali). **Oggi il server è in pausa**: per le prove in locale si usa un server finto, con dati finti, e `PILLOLAPP_PAUSA` tolto in una copia di lavoro.
 
 ### Pubblicare una modifica
 | Cosa modifichi | Come va online |
@@ -158,21 +167,23 @@ Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il 
   - Non toccati: il pannello di Ivan (ha ancora le emoji) e il tasto "✅ L'HO PRESA" dentro la notifica di sistema (lì le icone SVG non si possono usare).
 
 ### In corso
-- **Verifica della versione `2026-11-24.2` sul sito vero e sui telefoni.** Chi ha già la `2026-11-24.1` si aggiorna da solo; chi ha una versione più vecchia deve chiudere del tutto l'app e riaprirla.
+- **Trasloco su Cloudflare:** approvato, non iniziato. Aspetta il via di Ivan (dopo le cose dell'Hub) e la conferma dell'account con IDEAS. Prima della scadenza del 2027-03-03 va deciso: trasloco o ripristino di Supabase.
+- **Messaggio di pausa:** visto da Ivan sul suo telefono (03/12/2026, sera). **Non ancora confermato sul telefono della mamma**: se vede ancora «Manca la connessione», basta che chiuda e riapra l'app.
+- **Promemoria proposto, non creato:** a metà febbraio 2027, per ricordare la scadenza del 2027-03-03.
 
 ### Non ancora provato
 - Tasto "L'HO PRESA" dentro la notifica di sistema (Android), senza aprire l'app: non risulta provato in modo specifico.
 - Giro completo sul server vero con quantità diverse per orario e con fine terapia scaduta (le modifiche sono caricate senza errori, ma verificate solo in locale).
 - Comportamento su iPhone.
-- Costo del progetto Supabase: da controllare nel pannello che sia sul piano gratuito.
+- Costo del progetto Supabase: superato, dal 03/12/2026 il progetto è in pausa e non costa (dalla documentazione di Supabase).
 
 ### Manca / idee proposte e non fatte
-- **PROSSIMO LAVORO: "giro server" (progettato e approvato da Ivan il 24/11/2026, NON ancora fatto).** Tre novità insieme, perché toccano tutte server e database. Da fare **dopo** aver collegato il telefono della mamma, in un pomeriggio senza dosi vicine. Prima di pubblicare: prove in locale e tavole definitive "prima e dopo" a Ivan, poi il suo ok.
+- **PROSSIMO LAVORO: "giro server" (progettato e approvato da Ivan il 24/11/2026, NON ancora fatto) — da costruire nel server nuovo su Cloudflare, non più su Supabase (decisione del 03/12/2026).** Le tre novità qui sotto più l'**inizio terapia** (patch di riferimento in `in_attesa/`; la pubblicazione su Supabase è stata annullata). Si parte quando lo dice Ivan, dopo le cose dell'Hub e dopo la conferma dell'account Cloudflare con IDEAS. Prima di pubblicare: prove in locale e tavole definitive "prima e dopo" a Ivan, poi il suo ok. **Fino ad allora niente medicine nuove con più dosi al giorno.** Le note sul database sono scritte in termini Postgres: vanno adattate al database nuovo.
   1. **Momenti della giornata.** Nel pannello Ivan imposta 4 momenti fissi con l'orario del pasto: Colazione 08:00, Pranzo 12:30, Cena 19:30, Prima di dormire 22:00 (orari modificabili, **niente orari diversi nel fine settimana**). Ogni volta al giorno di una medicina è legata a un momento (Prima di / A / Dopo colazione, pranzo, cena; oppure Prima di dormire) **oppure** a un orario preciso, come oggi. "Prima di…" arriva **15 minuti prima** del pasto, "A…" all'ora del pasto, "Dopo…" **30 minuti dopo** (15 e 30 modificabili nel pannello). La mamma vede in grande il momento ("Dopo colazione") invece dell'ora; il titolo dell'avviso diventa il momento.
   2. **Finestra per segnare in ritardo, per ogni medicina.** Scelta nel modulo: 30 minuti, 1 ora, 2 ore, 4 ore, 8 ore, "fino alla dose successiva (massimo 12 ore)". **Si chiude comunque all'orario della dose successiva della stessa medicina.** Medicine nuove: **2 ore** (è anche quando finiscono i 12 avvisi ripetuti ogni 10 minuti). Medicine già inserite: restano a 12 ore (con la chiusura alla dose successiva) finché Ivan non imposta i valori giusti **dopo aver sentito il medico**. L'allarme a Ivan deve partire anche se la finestra è più corta dei 30 minuti.
   3. **Tasto HO SBAGLIATO.** Nella schermata "Brava!" (che diventa "Brava! Medicina A segnata" e resta circa 10 secondi) compare **in basso, dopo 1,5 secondi**, il tasto "HO SBAGLIATO – non l'ho presa": **bianco con bordo, ben distinto dal tasto verde** (il ritardo evita il doppio tocco per errore, perché sta dove prima c'era il tasto verde). Vale solo per la mamma, solo sulla sua conferma, solo entro 2 minuti. Riporta la dose a "da prendere" e **fa ripartire gli avvisi**; sul telefono di Ivan la notifica "ha preso la medicina" viene sostituita da "Mamma ha tolto la conferma" (stesso `tag`). Nel pannello la dose mostra "La mamma ha tolto la conferma alle hh:mm".
   4. **Più medicine nello stesso momento**: schede compatte (foto piccola a sinistra, nome e quantità, tasto verde sotto), così tutti i tasti verdi stanno nello schermo anche sul telefono piccolo.
-  - **Database (nuovo file `005_...sql`, le migrazioni vecchie non si toccano):** tabella `moments` (chiave, nome, orario, pasto sì/no, ordine) con i 4 momenti; in `config` i due valori 15 e 30; in `medicines` le colonne `slots` (per ogni volta: orario preciso **oppure** momento + prima/a/dopo, e quantità) e `late_minutes`; in `doses` le colonne `slot`, `label` (es. "Dopo colazione", salvata quando parte l'avviso), `late_until` (fino a quando si può segnare) e `undone_at`; un vincolo "al massimo una dose al giorno per medicina e momento" (così spostare un momento dopo che l'avviso è partito non manda un secondo avviso); `generate_doses` e `today_schedule` riscritte. Nel server `PENDING_HOURS` viene sostituito da `late_until`; nuove azioni per salvare i momenti e per HO SBAGLIATO.
+  - **Database (progetto in termini Postgres; da adattare al database nuovo di Cloudflare):** tabella `moments` (chiave, nome, orario, pasto sì/no, ordine) con i 4 momenti; in `config` i due valori 15 e 30; in `medicines` le colonne `slots` (per ogni volta: orario preciso **oppure** momento + prima/a/dopo, e quantità) e `late_minutes`; in `doses` le colonne `slot`, `label` (es. "Dopo colazione", salvata quando parte l'avviso), `late_until` (fino a quando si può segnare) e `undone_at`; un vincolo "al massimo una dose al giorno per medicina e momento" (così spostare un momento dopo che l'avviso è partito non manda un secondo avviso); `generate_doses` e `today_schedule` riscritte. Nel server `PENDING_HOURS` viene sostituito da `late_until`; nuove azioni per salvare i momenti e per HO SBAGLIATO.
   - **Compatibilità:** ogni medicina esistente viene convertita in "orario preciso" con gli stessi orari e quantità: per la mamma non cambia nulla finché Ivan non lega una medicina a un momento. Le colonne vecchie `times` e `time_doses` restano e il server le tiene aggiornate (l'app vecchia funziona finché non si aggiorna da sola, e si può tornare indietro). Ordine di pubblicazione: database → server → app, ogni passo compatibile con il precedente.
   - **Prove obbligatorie prima di pubblicare:** HO SBAGLIATO riporta la dose a "da prendere" **e fa ripartire l'avviso**; HO SBAGLIATO dopo 2 minuti viene rifiutato; finestra che si chiude alla dose successiva; finestra più corta dei 30 minuti con allarme a Ivan; momento spostato dopo che l'avviso è partito (nessun doppio avviso); medicine esistenti invariate dopo la conversione.
   - Effetto collaterale accettato: nell'elenco di oggi le righe legate a un momento sono più alte, quindi sul telefono piccolo se ne vedono meno.
@@ -181,7 +192,7 @@ Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il 
 - Riepilogo settimanale via email (prese e dimenticate).
 - Avviso "scorta in esaurimento" con conteggio delle compresse.
 - Un secondo familiare che riceve gli allarmi.
-- Data di inizio terapia (oggi c'è solo la fine).
+- Inizio terapia: va nel server nuovo (patch di riferimento in `in_attesa/`).
 - Prove automatiche salvate nell'archivio (quelle fatte finora erano script temporanei, non conservati).
 
 ### Limiti noti
@@ -193,7 +204,7 @@ Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il 
 - Se si modifica una medicina, gli orari già passati di quel giorno non generano più avvisi fino al giorno dopo.
 - Eliminare una medicina cancella anche il suo storico. Per fermarla senza perdere lo storico: metterla in pausa o impostare la fine terapia.
 - Un'assunzione a ridosso della mezzanotte può saltare se il controllo automatico perde quel minuto.
-- I progetti Supabase gratuiti vanno in pausa se inattivi: il controllo ogni minuto dovrebbe tenerlo sveglio, ma non è stato verificato nel tempo.
+- Il progetto Supabase è in pausa dal 03/12/2026 (volontaria, non per inattività): il ripristino con un click scade il 2027-03-03.
 
 ---
 
@@ -228,6 +239,8 @@ Non c'è niente da avviare: sito e server sono già pubblicati. Basta aprire il 
 | Finestra per segnare in ritardo impostabile per medicina, chiusa al più tardi alla dose successiva; 2 ore per le medicine nuove (24/11/2026, da fare) | Con le 12 ore fisse, in una medicina con due dosi al giorno quella del mattino resta confermabile fino all'ora di quella della sera. I valori definitivi li decide Ivan con il medico |
 | HO SBAGLIATO in basso, bianco con bordo, visibile dopo 1,5 secondi, valido 2 minuti (24/11/2026, da fare) | Rimedia a un tocco per errore su "L'HO PRESA" senza rischiare un secondo tocco accidentale; la dose torna "da prendere" e gli avvisi ripartono |
 | Server e database si cambiano tutti insieme in un "giro server", in un pomeriggio senza dosi vicine, dopo aver collegato il telefono della mamma (24/11/2026) | Il server è in uso reale: meno pubblicazioni e lontane dagli orari delle medicine riducono il rischio di far saltare un avviso |
+| Supabase in pausa e trasloco su Cloudflare (02-03/12/2026) | Serve il posto gratuito per un progetto di MENTAT. Pausa e non cancellazione: reversibile e a costo zero; il ripristino con un click scade il 2027-03-03. Server nuovo: Cloudflare, come IDEAS |
+| Messaggio di pausa acceso da un'impostazione in `config.js`, non da un errore del server (03/12/2026) | L'app non può distinguere un server in pausa da una rete assente: così il messaggio è chiaro e l'app smette di chiamare il server, ma cerca ancora le versioni nuove |
 | Si pubblica solo su `claude/medicine-reminder-app-q924p9`; il ramo locale della sessione cloud resta locale (23/11/2026) | Scelta di Ivan: un solo ramo su GitHub, che è anche quello del sito |
 
 ---

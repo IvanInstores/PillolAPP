@@ -36,7 +36,7 @@ Regole pratiche:
 - Progetto Supabase: `mammamed`, codice `jqwtcbnfgbfazyjokuzs`.
 - L'app si chiamava MAMMAMED. **Non rinominare i nomi tecnici rimasti**, altrimenti l'app smette di funzionare: `MAMMAMED_API` (in `config.js`, `app.js`, `sw.js`), la chiave salvata sul telefono `mammamed_k`, il job `mammamed-tick`, il progetto Supabase `mammamed`.
 - File nell'archivio e versione online devono restare uguali: se cambi server o database su Supabase, salva la stessa modifica nei file, e viceversa.
-- Il server è in uso reale: una modifica sbagliata può far saltare un avviso di medicina. Prova prima in locale e dichiara cosa è stato verificato e cosa no.
+- Il server è in uso reale (dal 03/12/2026 è in pausa, vedi sotto): una modifica sbagliata può far saltare un avviso di medicina. Prova prima in locale e dichiara cosa è stato verificato e cosa no.
 
 ## Regole di lavoro concordate con Ivan
 - Rispondere in italiano, sintetico, con elenchi e tabelle.
