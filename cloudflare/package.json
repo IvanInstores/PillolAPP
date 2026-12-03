@@ -1,0 +1,21 @@
+{
+  "name": "pillolapp-worker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "http_ece": "^1.2.1",
+    "web-push": "^4.0.0",
+    "wrangler": "^4.171.0"
+  },
+  "type": "module"
+}

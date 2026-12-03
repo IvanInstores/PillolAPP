@@ -1,0 +1,16 @@
+# PillolAPP - Worker su Cloudflare (sostituisce la funzione "api" di Supabase)
+name = "pillolapp"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+[triggers]
+crons = ["* * * * *"]   # controllo ogni minuto
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pillolapp"
+database_id = "2aea3bc3-eb44-4306-8c7c-3eabc1839830"   # database "pillolapp", Europa occidentale
+migrations_dir = "migrations"
