@@ -82,3 +82,5 @@ Le chat di Ivan sono: Hub, BankIA, MENTAT, IDEAS, PillolAPP.
 - **Il trasloco non parte** finché Ivan non lo dice e finché la guida non conferma se l'account Cloudflare è lo stesso di IDEAS.
 - Nessuna attività di PillolAPP nel giro del mattino dell'Hub.
 - Nessun commit o push che pubblichi l'app senza il sì di Ivan sull'orario. Documenti e codice si separano sempre in commit diversi.
+- **Supabase (progetto della mamma): mai cancellarlo.** La pausa si fa solo con un sì separato di Ivan, dopo aver pubblicato l'app con il messaggio di pausa e aver aspettato almeno 15 minuti.
+- **Copie di chiavi o di configurazione tecnica:** mai in file dell'archivio, mai in messaggi o relazioni (si dice solo "controllate, impronte uguali"). La copia durevole la sceglie Ivan.

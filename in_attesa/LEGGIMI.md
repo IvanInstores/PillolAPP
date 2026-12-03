@@ -9,7 +9,9 @@ Contiene il lavoro dell'inizio terapia, pronto e provato in locale ma **non anco
 | `inizio_terapia_codice.patch` | `app.js`, `supabase/functions/api/index.ts`, `version.json` e la nuova migrazione `supabase/migrations/005_start_date.sql` |
 | `inizio_terapia_documenti.patch` | Le note in `PASSAGGIO.md` e `README.md`. Può richiedere un ritocco a mano |
 
-## Come si pubblica (solo con gli orari e il sì di Ivan, in un pomeriggio senza dosi vicine)
+> **Aggiornamento del 03/12/2026:** Ivan ha lasciato cadere la pubblicazione su Supabase. Questa patch resta come riferimento: l'inizio terapia va costruito nel server nuovo (Cloudflare). La procedura qui sotto **non va più usata**.
+
+## Come si sarebbe pubblicata (decisione superata, solo per riferimento)
 1. Applicare il codice: `git apply in_attesa/inizio_terapia_codice.patch`.
 2. Cambiare il numero di versione alla data di pubblicazione, **in due punti con lo stesso valore**: `VERSION` in `app.js` e `v` in `version.json`.
 3. **Database**: eseguire `005_start_date.sql` su Supabase.
