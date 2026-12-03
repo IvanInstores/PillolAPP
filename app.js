@@ -2,7 +2,7 @@
 (() => {
   const API = window.MAMMAMED_API;
   // versione dell'app: a ogni pubblicazione va cambiata QUI e in version.json (stesso valore)
-  const VERSION = "2026-12-03.1";
+  const VERSION = "2026-12-03.2";
   const $app = document.getElementById("app");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
