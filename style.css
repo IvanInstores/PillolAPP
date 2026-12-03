@@ -157,3 +157,9 @@ input[type=text], input[type=number], input[type=time], input[type=date], select
   font-weight: 700; z-index: 20; font-size: 20px;
 }
 .times input[type=time] { width: 8.2em; flex: none; padding: 10px 8px; }
+/* app in pausa: calmo, grande, dice cosa fare */
+.paused { border: 5px solid var(--blue); background: #eef4ff; border-radius: 24px; padding: 28px 18px; text-align: center; margin: 0 0 24px; }
+.paused .ico { font-size: 110px; color: var(--blue); stroke-width: 2; }
+.paused .ico .w { stroke-width: 2.6; }
+.paused .t { font-size: 40px; font-weight: 800; color: var(--blue); line-height: 1.15; margin: 10px 0 6px; }
+.paused p { font-size: 34px; margin: 10px 0 0; line-height: 1.25; }

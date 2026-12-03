@@ -2,7 +2,7 @@
 (() => {
   const API = window.MAMMAMED_API;
   // versione dell'app: a ogni pubblicazione va cambiata QUI e in version.json (stesso valore)
-  const VERSION = "2026-11-24.2";
+  const VERSION = "2026-12-03.1";
   const $app = document.getElementById("app");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -114,6 +114,7 @@
     clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
     alarm: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/>',
     minus: '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>',
+    pause: '<circle class="f" cx="12" cy="12" r="10"/><g class="w"><path d="M10 15V9"/><path d="M14 15V9"/></g>',
     bell: '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path class="f" d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/>',
   };
   const ico = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
@@ -611,9 +612,29 @@
     } catch (_) {}
   }
 
+  // App in pausa (decisione di Ivan): non chiama il server, dice cosa fare e continua a cercare
+  // la versione nuova, così quando c'è il server nuovo i telefoni si aggiornano da soli.
+  function startPausa() {
+    $app.innerHTML = `<div class="mom"><div class="top"><div class="clock"></div><div class="date"></div></div>
+      <div class="paused" role="status">${ico("pause")}<div class="t">L'app è in pausa.</div>
+      <p>Se ti serve, chiama <b>Ivan</b>.</p></div></div>`;
+    const set = (q, v) => { const e = $app.querySelector(q); if (e.textContent !== v) e.textContent = v; };
+    const ora = () => {
+      const now = new Date();
+      set(".clock", now.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }));
+      set(".date", now.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }));
+    };
+    ora();
+    setInterval(ora, 5000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkVersion(); });
+    checkVersion();
+    setInterval(checkVersion, 30 * 60000);
+  }
+
   async function start() {
     if (!API) return ($app.innerHTML = `<p class="big-msg">App non ancora collegata.</p>`);
     if (!K) return badLink();
+    if (window.PILLOLAPP_PAUSA) return startPausa();
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
       // pulizia: spegne gli avvisi rimasti legati a QUALSIASI indirizzo diverso da quello attuale
