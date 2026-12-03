@@ -29,7 +29,7 @@ App semplicissima: la mamma riceve l'avviso (nome, quantità, tipo, foto) e conf
 - La scheda della medicina sta tutta nello schermo con il tasto verde sempre visibile: se serve si rimpiccioliscono la foto e poi le scritte.
 - Elenco "Le medicine di oggi": verde "Presa", arancione "Da prendere" (solo se in alto c'è la scheda con il tasto verde), grigio "Più tardi", grigio "Non segnata" per una dose scaduta senza conferma.
 - Icone: Lucide (lucide.dev, licenza ISC), copiate come SVG in `app.js`.
-- **App in pausa (dal 03/12/2026):** con `self.PILLOLAPP_PAUSA = true;` in `config.js` l'app mostra «L'app è in pausa. Se ti serve, chiama Ivan.», non chiama il server e continua a cercare le versioni nuove. Per toglierla: cancellare quella riga e pubblicare con un nuovo numero di versione.
+- **App in pausa (dal 03/12/2026):** con `self.PILLOLAPP_PAUSA = true;` in `config.js` l'app mostra «L'app è in pausa. Se ti serve, chiama Ivan.», non chiama il server e continua a cercare le versioni nuove. Per toglierla: cancellare quella riga e pubblicare con un nuovo numero di versione. **Dal 03/12/2026 il progetto Supabase del server è in pausa** (non cancellato): l'app non funziona finché non c'è il server nuovo o il ripristino.
 - Aggiornamento automatico: l'app controlla `version.json` e si ricarica da sola quando esce una versione nuova, mai mentre c'è una medicina da prendere sullo schermo. Versione attuale: `2026-12-03.1`.
 - Fuso orario: Italia. Nessuna password: si entra con due link segreti (uno per Ivan, uno per la mamma).
 

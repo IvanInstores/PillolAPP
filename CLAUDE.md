@@ -83,5 +83,5 @@ Le chat di Ivan sono: Hub, BankIA, MENTAT, IDEAS, PillolAPP.
 - Nessuna attività di PillolAPP nel giro del mattino dell'Hub.
 - Nessun commit o push che pubblichi l'app senza il sì di Ivan sull'orario. Documenti e codice si separano sempre in commit diversi.
 - **Messaggio di pausa:** finché `self.PILLOLAPP_PAUSA = true;` è in `config.js` l'app non parla con il server (né la mamma né il pannello di Ivan). Toglierlo solo con il sì di Ivan, con un nuovo numero di versione.
-- **Supabase (progetto della mamma): mai cancellarlo.** La pausa si fa solo con un sì separato di Ivan, dopo aver pubblicato l'app con il messaggio di pausa e aver aspettato almeno 15 minuti.
+- **Supabase (progetto della mamma): è IN PAUSA dal 03/12/2026 (fatta con il sì di Ivan). Mai cancellarlo.** Il ripristino con un click vale fino al 2027-03-03: prima di quella data si decide trasloco o ripristino. Riprenderlo, come ogni modifica al progetto, solo con il sì di Ivan.
 - **Copie di chiavi o di configurazione tecnica:** mai in file dell'archivio, mai in messaggi o relazioni (si dice solo "controllate, impronte uguali"). La copia durevole la sceglie Ivan.
