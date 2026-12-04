@@ -385,7 +385,8 @@ Ivan ha dato il sì dopo aver visto il messaggio di pausa sul suo telefono. Il p
 1. ~~Sì di Ivan sull'orario~~ e 2. ~~pubblicazione dell'app~~: **fatti il 03/12/2026, versione `2026-12-03.2`** (indirizzo nuovo in `config.js`, tolta la riga della pausa).
 3. Ivan legge il **suo** link nuovo: Cloudflare → Storage & Databases → D1 → `pillolapp` → Console → `SELECT value FROM config WHERE key = 'admin_token';` e apre `https://ivaninstores.github.io/PillolAPP/?k=<chiave>` sul suo telefono. Claude non la scrive mai, né in chat né nei file.
 4. Dal pannello: «Attiva gli avvisi», prova avviso a Ivan; poi il link della mamma (lo mostra il pannello) aperto sul telefono della mamma, «Attiva gli avvisi», prova avviso.
-5. MENTAT: il link dello stato è `https://pillolapp.idee-instores.workers.dev/stato?k=<chiave di stato>` (riga `status_token`); risponde solo «sì/NO», ora dell'ultimo giro ed esito.
+5. ~~Stato per MENTAT~~: **annullato da Ivan il 04/12/2026**, la riga nel quadro di MENTAT non serve più. `/stato?k=<chiave di stato>` resta nel Worker ma non è usato. Conseguenza: **nessuno controlla da fuori che il controllo ogni minuto giri**; da riparlarne quando ripartono le cure (proposta: un controllo esterno che avvisi Ivan solo in caso di «NO»).
+5b. **Aperto (04/12/2026):** il telefono della mamma **non risulta collegato** (sul server 1 telefono «Ivan», 0 «mamma»). Le due prove del 03/12 arrivate a Ivan sono probabilmente finite entrambe sul suo telefono (un telefono vale un solo ruolo: l'ultimo link aperto vince). Da rifare: link della mamma sul suo telefono, «Attiva gli avvisi», poi il link di Ivan sul suo, poi le due prove.
 6. Dopo qualche giorno senza problemi: decidere con Ivan cosa fare di Supabase (resta in pausa; ripristino possibile fino al 2027-03-03).
 7. Poi, con le tavole «prima e dopo»: campo inizio terapia nel pannello, momenti della giornata, finestra di ritardo per medicina, tasto HO SBAGLIATO.
 

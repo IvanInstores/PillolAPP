@@ -67,7 +67,7 @@ Le chat di Ivan sono: Hub, BankIA, MENTAT, IDEAS, PillolAPP.
 ## Regole di PillolAPP verso le altre chat (02/12/2026) — FISSE
 - **Nessuno tocca il progetto Supabase della mamma (`mammamed`) né i dati di salute.** Nemmeno le altre chat in sola lettura.
 - **PillolAPP lascia Supabase** per liberare il posto gratuito a un progetto di MENTAT e va su Cloudflare (Worker + D1 + Cron Trigger). **Piano APPROVATO da Ivan il 02/12/2026** (vedi `PASSAGGIO.md`, sezione 9), ma **non si parte finché Ivan non lo dice**, dopo le cose dell'Hub. Primo passo: verificare account e limiti con IDEAS. Il trasloco deve tenere attivi gli allarmi della mamma: prove prima, pubblicazione in un momento senza dosi vicine, con il sì di Ivan sull'orario.
-- La riga «il controllo ogni minuto gira? sì/no» andrà nel riepilogo di **MENTAT** (quando ci sarà), **non** in quello dell'Hub. MENTAT deve poterlo sapere **senza vedere dati di salute**: solo ora dell'ultimo controllo ed esito.
+- ~~Riga «il controllo gira? sì/no» nel quadro di MENTAT~~: **annullata da Ivan il 04/12/2026** (messaggio di MENTAT). Non si fa la modifica alla chiave per MENTAT e MENTAT non chiama PillolAPP. L'indirizzo `/stato` del Worker resta (protetto da chiave, nessun dato di salute) ma nessuno lo usa.
 
 ## Regola «SALVA TUTTO» (uguale per tutte le chat di Ivan, 02/12/2026) — FISSA
 - Quando Ivan scrive «salva tutto»: aggiorno i file di memoria (`CLAUDE.md`, `PASSAGGIO.md`, `README.md` se serve), li **rileggo** e confermo con una tabella: file, cosa è cambiato, salvato sì/no.
