@@ -1,17 +1,17 @@
 # PASSAGGIO – PillolAPP
 
 Documento di consegna per chi riparte da zero, senza la conversazione in cui il progetto è nato.
-Ultimo aggiornamento: 3 dicembre 2026.
+Ultimo aggiornamento: 30 dicembre 2026.
 
-## Stato in breve (03/12/2026): leggere per primo
+## Stato in breve (30/12/2026): leggere per primo
 - **STAND BY dal 30/12/2026 (decisione di Ivan): tutto il lavoro su PillolAPP è fermo** finché Ivan non lo riprende. Fermi: giro server (non costruito, solo progetto), campo inizio terapia nel pannello, collegamento del telefono della mamma. **Resta acceso così com'è** il server Cloudflare (controllo ogni minuto, esito «ok» al 30/12/2026 00:45; nessuna medicina attiva; collegato solo il telefono di Ivan): non costa e non manda avvisi senza medicine. Supabase resta in pausa (ripristino possibile fino al 2027-03-03). Alla ripresa: prima collegare il telefono della mamma, poi costruire il giro server in locale e mostrare le tavole.
 - **App collegata a Cloudflare, pausa tolta: versione `2026-12-03.2`, pubblicata il 03/12/2026 alle 23:49 con il sì di Ivan** (nessuna dose in quel momento). GitHub ha completato la pubblicazione [V]. I link vecchi non valgono più: Ivan deve aprire i link nuovi sui due telefoni.
-- **Il progetto Supabase `mammamed` è in pausa** (messo in pausa il 03/12/2026 con il sì di Ivan), **mai cancellato**. Il ripristino con un click vale **fino al 2027-03-03**: prima di quella data si decide tra trasloco e ripristino. Controllo ogni minuto, avvisi, allarme e pannello sono fermi.
-- **Nessuna cura attiva** e la mamma oggi non dipende da PillolAPP (verificato da Ivan il 03/12/2026).
-- **Trasloco su Cloudflare: IN CORSO dal 03/12/2026 (via di Ivan).** Server (`pillolapp`, Worker + D1 + controllo ogni minuto) **pubblicato su Cloudflare** e provato in locale (42 prove). App pubblicata (versione `2026-12-03.2`). **Manca:** link nuovi e avvisi sui due telefoni, prova di un avviso vero. Dettagli: sezione 9, «Trasloco: cosa è stato fatto il 03/12/2026».
+- **Il progetto Supabase `mammamed` è in pausa** (messo in pausa il 03/12/2026 con il sì di Ivan), **mai cancellato**. Il ripristino con un click vale **fino al 2027-03-03**. Il trasloco è fatto, quindi prima di quella data resta da decidere solo se lasciarlo scadere o cancellarlo (cancellarlo solo con ordine esplicito di Ivan). Non serve più all'app.
+- **Nessuna cura attiva** e la mamma oggi non dipende da PillolAPP (verificato da Ivan il 03/12/2026; sul server nuovo 0 medicine attive al 30/12/2026).
+- **Trasloco su Cloudflare: IN CORSO dal 03/12/2026 (via di Ivan).** Server (`pillolapp`, Worker + D1 + controllo ogni minuto) **pubblicato su Cloudflare** e provato in locale (42 prove). App pubblicata (versione `2026-12-03.2`). Telefono di Ivan collegato e prova avviso arrivata (03/12/2026). **Manca:** il telefono della mamma (sul server risulta solo quello di Ivan, ricontrollato il 30/12/2026). Dettagli: sezione 9, «Trasloco: cosa è stato fatto il 03/12/2026».
 - **Nel server nuovo vanno costruiti:** inizio terapia (patch di riferimento in `in_attesa/`), momenti della giornata, finestra di ritardo per medicina, tasto HO SBAGLIATO. **Fino ad allora niente medicine nuove con più dosi al giorno.**
 - **Regole fisse:** vedi `CLAUDE.md`. In breve: nessun push che pubblichi l'app senza il sì di Ivan sull'orario; prima le tavole «prima e dopo» con dati finti; documenti e codice in commit separati; mai chiavi o dati di salute nei file; mai cancellare Supabase.
-- **Sicurezza dei dati:** la copia della configurazione tecnica fatta il 03/12/2026 sta solo nel contenitore di lavoro (non durevole): la copia vera è il progetto in pausa. Dove tenerne una durevole lo sceglie Ivan.
+- **Sicurezza dei dati:** la copia della configurazione Supabase del 03/12/2026 è andata persa con il vecchio contenitore (era prevista come non durevole). Le chiavi in uso ora sono quelle nuove, nella tabella `config` del database D1 `pillolapp`: lì Ivan le legge dalla console di Cloudflare. Dove tenerne una copia durevole lo sceglie Ivan.
 
 ---
 
