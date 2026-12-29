@@ -1,6 +1,7 @@
 # CLAUDE.md – Regole permanenti del progetto PillolAPP
 
 ## All'inizio di ogni sessione
+0. **PillolAPP è in STAND BY dal 30/12/2026 (decisione di Ivan):** non iniziare lavori nuovi finché Ivan non dice di riprendere. Vedi «Stato in breve» in `PASSAGGIO.md`.
 1. Leggi `PASSAGGIO.md`: contiene cos'è il progetto, com'è fatto, lo stato del lavoro e le decisioni prese.
 2. Lavora sul ramo `claude/medicine-reminder-app-q924p9` (è l'unico ramo ed è quello pubblicato come sito).
 

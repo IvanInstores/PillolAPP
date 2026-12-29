@@ -4,6 +4,7 @@ Documento di consegna per chi riparte da zero, senza la conversazione in cui il 
 Ultimo aggiornamento: 3 dicembre 2026.
 
 ## Stato in breve (03/12/2026): leggere per primo
+- **STAND BY dal 30/12/2026 (decisione di Ivan): tutto il lavoro su PillolAPP è fermo** finché Ivan non lo riprende. Fermi: giro server (non costruito, solo progetto), campo inizio terapia nel pannello, collegamento del telefono della mamma. **Resta acceso così com'è** il server Cloudflare (controllo ogni minuto, esito «ok» al 30/12/2026 00:45; nessuna medicina attiva; collegato solo il telefono di Ivan): non costa e non manda avvisi senza medicine. Supabase resta in pausa (ripristino possibile fino al 2027-03-03). Alla ripresa: prima collegare il telefono della mamma, poi costruire il giro server in locale e mostrare le tavole.
 - **App collegata a Cloudflare, pausa tolta: versione `2026-12-03.2`, pubblicata il 03/12/2026 alle 23:49 con il sì di Ivan** (nessuna dose in quel momento). GitHub ha completato la pubblicazione [V]. I link vecchi non valgono più: Ivan deve aprire i link nuovi sui due telefoni.
 - **Il progetto Supabase `mammamed` è in pausa** (messo in pausa il 03/12/2026 con il sì di Ivan), **mai cancellato**. Il ripristino con un click vale **fino al 2027-03-03**: prima di quella data si decide tra trasloco e ripristino. Controllo ogni minuto, avvisi, allarme e pannello sono fermi.
 - **Nessuna cura attiva** e la mamma oggi non dipende da PillolAPP (verificato da Ivan il 03/12/2026).
